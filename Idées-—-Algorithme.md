@@ -27,3 +27,16 @@ equivTemps(cout) = cout/salaireHoraire = Σ(tempsParFacteur) + coutCarburant/sal
 ```
 
 Ce qui signifie qu’on cherche à minimiser la somme des **temps réel de la distribution**, **somme des temps de tous les facteurs**, **équivalent temps du carburant**. L’équivalent temps du carburant est calculé en €/(€/temps) = temps, donc la formule est homogène (dans la bonne unité).
+
+# 2017-04-19
+Après davantage de réfléxion, j’ai réalisé que la question de la réduction du nombre de variables à optimiser soulevait une question sémantique : on ne peut pas simplement tout convertir dans la même unité par des formules arbitraires, mais l’unité des variables impose une unité sémantique.
+
+Dans notre problème, nous pensions devoir limiter distance, coût et durée. Pour trouver une unité sémantique, il nous faut comprendre quels aspects d’un même concept ils recouvrent. Ce concept, à mon avis, est la dépense effectuée par La Poste pour la distribution.
+
+Si on tente de l’estimer en €, on aurait quelque chose comme :
+
+```
+coutTotal = cout(dureeTotale) + salaires + coutCarburant
+```
+
+Les salaires et coût du carburant sont simples à calculer (`durée × salaire horaire`, `distance/100 × L/100 × €/L`).
