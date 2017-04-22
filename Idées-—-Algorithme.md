@@ -1,3 +1,23 @@
+# 2017-04-22
+a
+
+# 2017-04-19
+Après davantage de réfléxion, j’ai réalisé que la question de la réduction du nombre de variables à optimiser soulevait une question sémantique : on ne peut pas simplement tout convertir dans la même unité par des formules arbitraires, mais l’unité des variables impose une unité sémantique.
+
+Dans notre problème, nous pensions devoir limiter distance, coût et durée. Pour trouver une unité sémantique, il nous faut comprendre quels aspects d’un même concept ils recouvrent. Ce concept, à mon avis, est la dépense effectuée par La Poste pour la distribution.
+
+C’est pourquoi dans l’estimation en temps, la valeur `equivTemps(cout)` devrait représenter **le temps nécessaire à La Poste afin de rembourser ce coût**. C’est pourquoi l’équation donnée en *2017-04-15* devrait être modifiée en :
+
+```
+equivTemps(cout) = cout / revenuDeLaPoste
+tempsAMinimiser = tempsReelDistribution + cout / revenuDeLaPoste
+```
+
+Où le revenu de La Poste est le gain horaire du centre de distribution, que peut-être l’on estimera à deux fois la somme des salaires des employés.
+
+### (2) & (3) Problème des facteurs à pied ou en voiture, des lettres et des colis
+En ce qui concerne uniquement le calcul des itinéraires et l’estimation des coûts, la solution sera je l’espère simple : dans le cas de l’existence d’une API Google Maps pour applications JavaSE, on pourra demander à Google les durées et coûts en carburant des déplacements entre les points de livraison, que l’on pourra demander au besoin en voiture ou à pied.
+
 # 2017-04-15
 Rappelons le but de l’algorithme : étant donné une liste de courriers (adresse & type (lettre ou colis)), calculer un chemin optimal de distribution.
 
@@ -27,22 +47,3 @@ equivTemps(cout) = cout/salaireHoraire = Σ(tempsParFacteur) + coutCarburant/sal
 ```
 
 Ce qui signifie qu’on cherche à minimiser la somme des **temps réel de la distribution**, **somme des temps de tous les facteurs**, **équivalent temps du carburant**. L’équivalent temps du carburant est calculé en €/(€/temps) = temps, donc la formule est homogène (dans la bonne unité).
-
-# 2017-04-19
-Après davantage de réfléxion, j’ai réalisé que la question de la réduction du nombre de variables à optimiser soulevait une question sémantique : on ne peut pas simplement tout convertir dans la même unité par des formules arbitraires, mais l’unité des variables impose une unité sémantique.
-
-Dans notre problème, nous pensions devoir limiter distance, coût et durée. Pour trouver une unité sémantique, il nous faut comprendre quels aspects d’un même concept ils recouvrent. Ce concept, à mon avis, est la dépense effectuée par La Poste pour la distribution.
-
-C’est pourquoi dans l’estimation en temps, la valeur `equivTemps(cout)` devrait représenter **le temps nécessaire à La Poste afin de rembourser ce coût**. C’est pourquoi l’équation donnée en *2017-04-15* devrait être modifiée en :
-
-```
-equivTemps(cout) = cout / revenuDeLaPoste
-tempsAMinimiser = tempsReelDistribution + cout / revenuDeLaPoste
-```
-
-Où le revenu de La Poste est le gain horaire du centre de distribution, que peut-être l’on estimera à deux fois la somme des salaires des employés.
-
-### (2) & (3) Problème des facteurs à pied ou en voiture, des lettres et des colis
-En ce qui concerne uniquement le calcul des itinéraires et l’estimation des coûts, la solution sera je l’espère simple : dans le cas de l’existence d’une API Google Maps pour applications JavaSE, on pourra demander à Google les durées et coûts en carburant des déplacements entre les points de livraison, que l’on pourra demander au besoin en voiture ou à pied.
-
-### (1) Problème de la multiplicité des facteurs
