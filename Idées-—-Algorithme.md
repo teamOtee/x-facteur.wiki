@@ -1,5 +1,38 @@
 # 2017-04-22
-a
+Finalement, il semble trop hasardeux de vouloir fondre en une seule les deux variables *temps total* et *coût* de la distribution. Considérant également le nombre variable de facteurs, on peut donner un algorithme simple tel que :
+
+* On doit minimiser le coût ; le nombre de facteurs initial est minimal. La durée de la distribution, elle, ne sera pas minimisée mais limitée à une durée arbitraire, peut-être de 2h ou 3h.
+
+```Java
+//Valeurs initiales
+final double DUREE_MAX = 2.0; //en heures
+final int NB_COURRIERS; //une constante donnée
+final Courrier[] courriers; //un tableau donné d’adresses et de type (lettre ou colis)
+final Adresse centrePostal; //le point de départ et d’arrivé
+
+//un facteur supplémentaire s’il y a au moins une lettre et un colis
+int nbFacteurs = 0;
+if ((courriers.nbColis() >= 1) && (courriers.nbLettres() >= 1)) {
+    nbFacteurs++;
+}
+
+Circuits[] circuits;
+double duree = 0;
+double cout;
+do {
+    nbFacteurs++;
+    cout = 0;
+    for (int i = 0; i < nbFacteurs; i++) {
+        circuits[i] = new Circuit(centrePostal);
+        circuits[i].initNaive(); //TODO
+        circuits[i].heuristique2opt(); //TODO
+        cout += circuits[i].cout();
+        if (circuits[i].duree() > duree) {
+            duree = circuits[i].duree();
+        }
+    }
+} while (duree > DUREE_MAX);
+```
 
 # 2017-04-19
 Après davantage de réfléxion, j’ai réalisé que la question de la réduction du nombre de variables à optimiser soulevait une question sémantique : on ne peut pas simplement tout convertir dans la même unité par des formules arbitraires, mais l’unité des variables impose une unité sémantique.
