@@ -8,7 +8,7 @@ Finalement, il semble trop hasardeux de vouloir fondre en une seule les deux var
 final double DUREE_MAX = 2.0; //en heures
 final int NB_COURRIERS; //une constante donnée
 final Courrier[] courriers; //un tableau donné d’adresses et de type (lettre ou colis)
-final Adresse centrePostal; //le point de départ et d’arrivé
+final Adresse centrePostal; //le point de départ et d’arrivée
 
 //un facteur supplémentaire s’il y a au moins une lettre et un colis
 int nbFacteurs = 0;
