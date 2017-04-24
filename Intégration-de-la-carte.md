@@ -13,8 +13,10 @@ Cette API fournit pour une liste d’adresse données une structure en JSON ou X
 https://maps.googleapis.com/maps/api/distancematrix/
     json?key=APIKEY&
     origins=lieu1|lieu+avec+un+nom+long&
-    detinations=lieu3|lieu4&
+    destinations=lieu3|lieu4&
     language=fr-FR&
     units=metric&
     mode=driving OU walking OU bicycling OU transit&
 ```
+
+Une ressource utile pour faire la requête HTTP GET en Java : http://stackoverflow.com/questions/2793150/using-java-net-urlconnection-to-fire-and-handle-http-requests
