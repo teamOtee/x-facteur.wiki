@@ -20,3 +20,5 @@ https://maps.googleapis.com/maps/api/distancematrix/
 ```
 
 Une ressource utile pour faire la requête HTTP GET en Java : http://stackoverflow.com/questions/2793150/using-java-net-urlconnection-to-fire-and-handle-http-requests
+
+Le résultat de la requête, obtenu en JSON, peut être lu grâce à [JSON-java](https://github.com/stleary/JSON-java).
